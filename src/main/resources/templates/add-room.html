@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Add Room</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            background:#f8f8f8;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .form-container{
+            width:500px;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+            color:#213C51;
+            font-size:40px;
+        }
+
+        h1 span{
+            color:#81A6C6;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            color:#213C51;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            margin-bottom:20px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            font-size:15px;
+        }
+
+        .checkbox{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin-bottom:25px;
+        }
+
+        .checkbox input{
+            width:auto;
+            margin:0;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            background:#81A6C6;
+            border:none;
+            border-radius:12px;
+            color:white;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#6594B1;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>Stay<span>Ease</span></h1>
+
+        <form action="/save-room" method="post">
+
+            <label>Room Type</label>
+            <input type="text" name="roomType" placeholder="Enter room type">
+
+            <label>Price</label>
+            <input type="number" name="price" placeholder="Enter room price">
+
+            <label>Description</label>
+            <input type="text" name="description" placeholder="Enter description">
+
+            <div class="checkbox">
+                <input type="checkbox" name="availability">
+                <label>Room Available</label>
+            </div>
+
+            <button type="submit">
+                Save Room
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
